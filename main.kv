@@ -1,0 +1,292 @@
+<SplashScreen>:
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        Image:
+            source: 'assets/images/logo game.png'
+            size_hint: (None, None)
+            size: 300, 300
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+<HomeScreen>:
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 20
+            padding: 20
+            Image:
+                source: 'assets/images/logo game.png'
+                size_hint: (1, 0.5)
+            Label:
+                color: [0, 0, 0, 1]
+                text: 'Game Belajar Bentuk & Luas'
+                font_size: '24sp'
+                size_hint: (1, 0.2)
+            BoxLayout:
+                size_hint: (1, 0.3)
+                spacing: 10
+                Button:
+                    text: 'Bermain'
+                    font_size: '18sp'
+                    on_release:
+                        root.play_button_sound()
+                        app.root.current = 'akun'
+
+<AkunScreen>:
+    name: 'Akun'
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+            padding: 20
+            Label:
+                color: [0, 0, 0, 1]
+                text: 'Buat Nickname Kamu'
+                font_size: '20sp'
+            TextInput:
+                id: nickname_input
+                hint_text: 'Nickname'
+                size_hint: (1, 0.6)
+                multiline: False
+                halign: 'center'
+                valign: 'middle'
+                padding: [0, (self.height - self.line_height) / 2]
+                font_size: '18sp'
+            Button:
+                text: 'Login'
+                size_hint: (1, 0.6)
+                on_release:
+                    root.play_button_sound()
+                    root.on_login()
+            Button:
+                text: 'Kembali'
+                size_hint: (1, 0.6)
+                on_release:
+                    root.play_button_sound()
+                    app.root.current = 'home'
+
+<ModeSelectionScreen>:
+    name: 'ModeSelection'
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        FloatLayout:
+            Label:
+                color: [0, 0, 0, 1]
+                text: root.nickname
+                font_size: '18sp'
+                size_hint: (None, None)
+                pos_hint: {'right': 1, 'top': 1}
+                halign: 'right'
+                valign: 'middle'
+                width: 200
+                height: 40
+                padding: 20
+                text_size: self.size
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 10
+                padding: 20
+                size_hint: (1, 1)
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                Label:
+                    color: [0, 0, 0, 1]
+                    text: 'Selamat Datang!'
+                    font_size: '40sp'
+                    size_hint: (1, 0.4)
+                Label:
+                    color: [0, 0, 0, 1]
+                    text: 'Pilih Mode Permainan'
+                    font_size: '24sp'
+                    size_hint: (1, 0.2)
+                Button:
+                    text: 'Pengenalan Bentuk'
+                    font_size: '20sp'
+                    size_hint: (1, 0.3)
+                    on_release:
+                        root.play_button_sound()
+                        app.root.current = 'pengenalan_bentuk'
+                Button:
+                    text: 'Hitung Luas'
+                    font_size: '20sp'
+                    size_hint: (1, 0.3)
+                    on_release:
+                        root.play_button_sound()
+                        app.root.current = 'hitung_luas'
+                Button:
+                    text: 'Keluar'
+                    font_size: '18sp'
+                    size_hint: (1, 0.2)
+                    on_release:
+                        root.play_button_sound()
+                        app.root.current = 'home'
+
+<PengenalanBentukScreen>:
+    canvas.before:
+        Color:
+            rgb: 0.1, 0.1, 0.18   # background gelap kebiruan
+        Rectangle:
+            size: self.size
+    FloatLayout:
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+            padding: 20
+            Label:
+                color: [1, 1, 1, 1]
+                text: f"Level {root.current_level}  |  Skor: {root.correct_answers}/3"
+                font_size: '18sp'
+                size_hint: (1, 0.1)
+            Label:
+                color: [1, 1, 1, 1]
+                text: root.question_text
+                font_size: '24sp'
+                size_hint: (1, 0.2)
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint: (1, 0.4)
+                Image:
+                    source: root.question_image
+                    allow_stretch: True
+                    keep_ratio: True
+                    size_hint: (0.8, 1)
+                    pos_hint: {'center_x': 0.5}
+            GridLayout:
+                cols: 2
+                spacing: 10
+                size_hint: (1, 0.3)
+                Button:
+                    text: root.choices[0] if len(root.choices) > 0 else ""
+                    font_size: '18sp'
+                    disabled: root.waiting
+                    on_release:
+                        root.play_button_sound()
+                        root.check_answer(root.choices[0])
+                Button:
+                    text: root.choices[1] if len(root.choices) > 1 else ""
+                    font_size: '18sp'
+                    disabled: root.waiting
+                    on_release:
+                        root.play_button_sound()
+                        root.check_answer(root.choices[1])
+                Button:
+                    text: root.choices[2] if len(root.choices) > 2 else ""
+                    font_size: '18sp'
+                    disabled: root.waiting
+                    on_release:
+                        root.play_button_sound()
+                        root.check_answer(root.choices[2])
+                Button:
+                    text: root.choices[3] if len(root.choices) > 3 else ""
+                    font_size: '18sp'
+                    disabled: root.waiting
+                    on_release:
+                        root.play_button_sound()
+                        root.check_answer(root.choices[3])
+            Button:
+                text: 'Kembali'
+                font_size: '18sp'
+                size_hint: (1, 0.1)
+                on_release:
+                    root.play_button_sound()
+                    root.current_level = 1
+                    root.correct_answers = 0
+                    root.waiting = False
+                    app.root.current = 'mode_selection'
+
+<HitungLuasScreen>:
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+            padding: 20
+            Label:
+                color: [0, 0, 0, 1]
+                text: 'Hitung Luas'
+                font_size: '24sp'
+            Spinner:
+                id: shape_spinner
+                text: 'Pilih Bangun'
+                values: ['Persegi', 'Lingkaran', 'Segitiga', 'Persegi Panjang', 'Kubus', 'Balok', 'Prisma']
+                size_hint: (1, 0.2)
+                on_text: 
+                    root.play_button_sound()
+                    root.on_shape_selected(self.text)
+            Button:
+                text: 'Selanjutnya'
+                size_hint: (1, 0.2)
+                on_release:
+                    root.play_button_sound()
+                    app.root.current = 'input_screen'
+                    app.root.get_screen('input_screen').prepare_inputs(root.selected_shape)
+            Button:
+                text: 'Kembali'
+                size_hint: (1, 0.2)
+                on_release:
+                    root.play_button_sound()
+                    app.root.current = 'mode_selection'
+
+<InputScreen>:
+    FloatLayout:
+        Image:
+            source: 'assets/images/logo game.png'
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: (1, 1)
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+            padding: 20
+            Label:
+                color: [0, 0, 0, 1]
+                id: input_label
+                text: 'Masukkan nilai'
+                font_size: '24sp'
+                size_hint: (1, 0.2)
+            Image:
+                id: shape_image
+                source: root.input_image
+                allow_stretch: True
+                size_hint: (1, 0.8)
+            TextInput:
+                id: input_field
+                multiline: False
+                size_hint: (1, 0.2)
+            Button:
+                text: 'Hitung'
+                size_hint: (1, 0.2)
+                on_release:
+                    root.play_button_sound()
+                    root.calculate_result()
+            Label:
+                color: [0, 0, 0, 1]
+                text: root.result_text
+                font_size: '20sp'
+                size_hint: (1, 0.2)
+            Button:
+                text: 'Kembali'
+                size_hint: (1, 0.2)
+                on_release:
+                    root.play_button_sound()
+                    app.root.current = 'hitung_luas'
